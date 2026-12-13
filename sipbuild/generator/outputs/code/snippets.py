@@ -3478,10 +3478,17 @@ f'''            Py_INCREF(Py_None);
         sip_res = get_const_cast(spec, result, 'sipRes')
 
         if is_new_instance or overload.factory:
-            this_action = action if nr_return_values == 1 else 'PyObject *sipResObj ='
             owner = '(PyObject *)sipOwner' if has_owner and overload.factory else result_owner
+            delete = f'sipFree({sip_res})' if spec.c_bindings else f'delete {sip_res}'
 
-            sf.write(f'            {this_action} sipConvertFromNewType({sip_res}, {result_type_ref}, {owner});\n')
+            sf.write(
+f'''            sipResObj = sipConvertFromNewType({sip_res}, {result_type_ref}, {owner});
+            if (!sipResObj)
+            {{
+                {delete};
+                return SIP_NULLPTR;
+            }}
+''')
 
             # Shortcut if this is the only value returned.
             if nr_return_values == 1:
@@ -3847,7 +3854,7 @@ def _function_call(sf, spec, scope, overload, dereferenced, original_scope):
         separating_newline = False
 
     # See if we want to keep a reference to the result.
-    post_process = result.key is not None
+    post_process = result.key is not None or is_new_instance or overload.factory
 
     delay_delete_temporaries = False
     result_size_arg_nr = -1
