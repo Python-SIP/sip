@@ -5368,20 +5368,15 @@ static void handle_failed_int_conversion(sipParseFailure *pf, PyObject *arg)
 
     if (PyErr_GivenExceptionMatches(xtype, PyExc_OverflowError) && xvalue != NULL)
     {
-        /* Remove any previous overflow exception. */
-        Py_XDECREF(pf->detail_obj);
-
         pf->reason = Overflow;
         pf->overflow_arg_nr = pf->arg_nr;
         pf->overflow_arg_name = pf->arg_name;
-        pf->detail_obj = xvalue;
-        Py_INCREF(xvalue);
+        Py_XSETREF(pf->detail_obj, Py_NewRef(xvalue));
     }
     else
     {
         pf->reason = WrongType;
-        pf->detail_obj = arg;
-        Py_INCREF(arg);
+        Py_XSETREF(pf->detail_obj, Py_NewRef(arg));
     }
 
     PyErr_Restore(xtype, xvalue, xtb);

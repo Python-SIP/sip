@@ -1985,13 +1985,10 @@ static void handle_failed_int_conversion(sipParseFailure *pf, PyObject *arg)
 
     if (PyErr_GivenExceptionMatches(exc, PyExc_OverflowError))
     {
-        /* Remove any previous overflow exception. */
-        Py_XDECREF(pf->detail_obj);
-
         pf->reason = Overflow;
         pf->overflow_arg_nr = pf->arg_nr;
         pf->overflow_arg_name = pf->arg_name;
-        pf->detail_obj = Py_NewRef(exc);
+        Py_XSETREF(pf->detail_obj, Py_NewRef(exc));
     }
     else
     {
@@ -2008,7 +2005,7 @@ static void handle_failed_int_conversion(sipParseFailure *pf, PyObject *arg)
 static void handle_failed_type_conversion(sipParseFailure *pf, PyObject *arg)
 {
     pf->reason = WrongType;
-    pf->detail_obj = Py_NewRef(arg);
+    Py_XSETREF(pf->detail_obj, Py_NewRef(arg));
 }
 
 
