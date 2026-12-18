@@ -1,5 +1,33 @@
 # Release Notes
 
+## v6.17.4
+
+### ABI versions
+
+The current ABI versions are now v12.20.2 and v13.13.2 and v14.0.0.
+
+### `.pyi` stub files
+
+- The support for PEP 673 (Self Type) has been revised so that `Self` is only
+  used for the results of inplace slots.
+- Enum members are now defined as simple `member = ...`.
+
+### Bug fixes
+
+- Fixed a reference leak in all ABI versions of the `sip` module when parsing a
+  signature where an argument of the wrong type followed an argument with an
+  overflowed value.
+- The generated code that calls `sipConvertFromNewType()` now properly
+  tidies up if the conversion fails to avoid a memory leak.  Resolves
+  [#124](https://github.com/Python-SIP/sip/issues/124)
+- Exception `catch` blocks are now generated in the correct order.
+
+### Testing
+
+- GitHub CI testing has been configured.
+- The tests will now run on Python v3.11 and earlier.
+
+
 ## v6.17.3
 
 ### ABI versions
@@ -8,9 +36,10 @@ The current ABI versions are now v12.20.1 and v13.13.1 and v14.0.0.
 
 ### `.pyi` stub files
 
-The generation of `.pyi` stub files has been improved so that they pass the
-scrutiny of `flake8-pyi`.  Support has been added for PEP 526 (Syntax for
-Variable Annotations) and PEP 673 (Self Type).
+- The generation of `.pyi` stub files has been improved so that they pass the
+  scrutiny of `flake8-pyi`.
+- Support has been added for PEP 526 (Syntax for Variable Annotations) and
+  PEP 673 (Self Type).
 
 ### Bug fixes
 
