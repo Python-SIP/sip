@@ -294,8 +294,8 @@ Argument Annotations
 .. argument-annotation:: TypeHint
 
     This string annotation specifies the type of the argument as it will appear
-    in any generated docstrings and PEP 484 type hints.  It is the equivalent
-    of specifying :aanno:`TypeHintIn` and :aanno:`TypeHintOut` with the same
+    in any generated docstrings and type hints.  It is the equivalent of
+    specifying :aanno:`TypeHintIn` and :aanno:`TypeHintOut` with the same
     value.  It is usually used with arguments of type :stype:`SIP_PYOBJECT` to
     provide a more specific type.
 
@@ -303,19 +303,19 @@ Argument Annotations
 .. argument-annotation:: TypeHintIn
 
     This string annotation specifies the type of the argument as it will appear
-    in any generated docstrings and PEP 484 type hints when the argument is
-    used to pass a value to a function (rather than being used to return a
-    value from a function).  It is usually used with arguments of type
-    :stype:`SIP_PYOBJECT` to provide a more specific type.
+    in any generated docstrings and type hints when the argument is used to
+    pass a value to a function (rather than being used to return a value from a
+    function).  It is usually used with arguments of type :stype:`SIP_PYOBJECT`
+    to provide a more specific type.
 
 
 .. argument-annotation:: TypeHintOut
 
     This string annotation specifies the type of the argument as it will appear
-    in any generated docstrings and PEP 484 type hints when the argument is
-    used to return a value from a function (rather than being used to pass a
-    value to a function).  It is usually used with arguments of type
-    :stype:`SIP_PYOBJECT` to provide a more specific type.
+    in any generated docstrings and type hints when the argument is used to
+    return a value from a function (rather than being used to pass a value to a
+    function).  It is usually used with arguments of type :stype:`SIP_PYOBJECT`
+    to provide a more specific type.
 
 
 .. argument-annotation:: TypeHintValue
@@ -491,8 +491,8 @@ Class Annotations
 
 .. class-annotation:: NoTypeHint
 
-    This boolean annotation is used to suppress the generation of the PEP 484
-    type hint for the class and its contents.
+    This boolean annotation is used to suppress the generation of the type hint
+    for the class and its contents.
 
 
 .. class-annotation:: PyName
@@ -515,17 +515,17 @@ Class Annotations
 .. class-annotation:: TypeHint
 
     This string annotation specifies the type of the class as it will appear
-    in any generated docstrings and PEP 484 type hints.  It is the equivalent
-    of specifying :canno:`TypeHintIn` and :canno:`TypeHintOut` with the same
+    in any generated docstrings and type hints.  It is the equivalent of
+    specifying :canno:`TypeHintIn` and :canno:`TypeHintOut` with the same
     value.
 
 
 .. class-annotation:: TypeHintIn
 
     This string annotation specifies the type of the class as it will appear
-    in any generated docstrings and PEP 484 type hints when an instance of the
-    class is passed as an argument to a function (rather than being returned
-    from a function).  It is usually used with classes that implement
+    in any generated docstrings and type hints when an instance of the class is
+    passed as an argument to a function (rather than being returned from a
+    function).  It is usually used with classes that implement
     :directive:`%ConvertToTypeCode` to allow additional types to be used
     whenever an instance of the class is expected.
 
@@ -533,9 +533,9 @@ Class Annotations
 .. class-annotation:: TypeHintOut
 
     This string annotation specifies the type of the class as it will appear
-    in any generated docstrings and PEP 484 type hints when an instance of the
-    class is returned from a function (rather than being used to pass a
-    value to a function).
+    in any generated docstrings and type hints when an instance of the class is
+    returned from a function (rather than being used to pass a value to a
+    function).
 
 
 .. class-annotation:: TypeHintValue
@@ -635,23 +635,23 @@ Mapped Type Annotations
 .. mapped-type-annotation:: TypeHint
 
     This string annotation specifies the type of the mapped type as it will
-    appear in any generated docstrings and PEP 484 type hints.  It is the
-    equivalent of specifying :manno:`TypeHintIn` and :manno:`TypeHintOut` with
-    the same value.
+    appear in any generated docstrings and type hints.  It is the equivalent of
+    specifying :manno:`TypeHintIn` and :manno:`TypeHintOut` with the same
+    value.
 
 
 .. mapped-type-annotation:: TypeHintIn
 
     This string annotation specifies the type of the mapped type as it will
-    appear in any generated docstrings and PEP 484 type hints when it is passed
-    to a function (rather than being returned from a function).
+    appear in any generated docstrings and type hints when it is passed to a
+    function (rather than being returned from a function).
 
 
 .. mapped-type-annotation:: TypeHintOut
 
     This string annotation specifies the type of the mapped type as it will
-    appear in any generated docstrings and PEP 484 type hints when it is
-    returned from a function (rather than being passed to a function).
+    appear in any generated docstrings and type hints when it is returned from
+    a function (rather than being passed to a function).
 
 .. mapped-type-annotation:: TypeHintValue
 
@@ -688,8 +688,8 @@ Enum Annotations
 
 .. enum-annotation:: NoTypeHint
 
-    This boolean annotation is used to suppress the generation of the PEP 484
-    type hint for the enum or enum member.
+    This boolean annotation is used to suppress the generation of the type hint
+    for the enum or enum member.
 
 
 .. enum-annotation:: PyName
@@ -907,8 +907,8 @@ Function Annotations
 
 .. function-annotation:: NoTypeHint
 
-    This boolean annotation is used to suppress the generation of the PEP 484
-    type hint for the function or constructor.
+    This boolean annotation is used to suppress the generation of the type hint
+    for the function or constructor.
 
 
 .. function-annotation:: NoVirtualErrorHandler
@@ -1045,9 +1045,9 @@ Function Annotations
 .. function-annotation:: TypeHint
 
     This string annotation specifies the type of the value returned by the
-    function as it will appear in any generated docstrings and PEP 484 type
-    hints.  It is usually used with results of type :stype:`SIP_PYOBJECT` to
-    provide a more specific type.
+    function as it will appear in any generated docstrings and type hints.  It
+    is usually used with results of type :stype:`SIP_PYOBJECT` to provide a
+    more specific type.
 
 
 .. function-annotation:: VirtualErrorHandler
@@ -1117,24 +1117,23 @@ Typedef Annotations
 .. typedef-annotation:: TypeHint
 
     This string annotation specifies the type as it will appear in any
-    generated docstrings and PEP 484 type hints.  It is the equivalent of
-    specifying :tanno:`TypeHintIn` and :tanno:`TypeHintOut` with the same
-    value.
+    generated docstrings and type hints.  It is the equivalent of specifying
+    :tanno:`TypeHintIn` and :tanno:`TypeHintOut` with the same value.
 
 
 .. typedef-annotation:: TypeHintIn
 
     This string annotation specifies the type as it will appear in any
-    generated docstrings and PEP 484 type hints when it is passed to a function
-    (rather than being returned from a function).  It is usually used with
-    arguments of type :stype:`SIP_PYOBJECT` to provide a more specific type.
+    generated docstrings and type hints when it is passed to a function (rather
+    than being returned from a function).  It is usually used with arguments of
+    type :stype:`SIP_PYOBJECT` to provide a more specific type.
 
 
 .. typedef-annotation:: TypeHintOut
 
     This string annotation specifies the type as it will appear in any
-    generated docstrings and PEP 484 type hints when it is returned from a
-    function (rather than being passed to a function).  It is usually used with
+    generated docstrings and type hints when it is returned from a function
+    (rather than being passed to a function).  It is usually used with
     arguments of type :stype:`SIP_PYOBJECT` to provide a more specific type.
 
 
@@ -1159,8 +1158,8 @@ Variable Annotations
 
 .. variable-annotation:: NoTypeHint
 
-    This boolean annotation is used to suppress the generation of the PEP 484
-    type hint for the variable.
+    This boolean annotation is used to suppress the generation of the type hint
+    for the variable.
 
 
 .. variable-annotation:: PyInt
@@ -1180,6 +1179,5 @@ Variable Annotations
 .. variable-annotation:: TypeHint
 
     This string annotation specifies the type of the variable as it will appear
-    in any generated docstrings and PEP 484 type hints.  It is usually used
-    with arguments of type :stype:`SIP_PYOBJECT` to provide a more specific
-    type.
+    in any generated docstrings and type hints.  It is usually used with
+    arguments of type :stype:`SIP_PYOBJECT` to provide a more specific type.

@@ -110,7 +110,7 @@ The full set of command line options is:
 
     The generation of Python type hints stub files is enabled.  These files
     contain a description of a module's API that is compliant with `PEP 484
-    <https://www.python.org/dev/peps/pep-0484/>`__.
+    <https://peps.python.org/pep-0484/>`__.
 
 .. option:: --protected-is-public
 
@@ -228,8 +228,9 @@ The full set of command line options is:
     .. version-added:: 6.13
 
     ``FILE`` is copied to the :file:`sboms` subdirectory of the
-    :file:`.dist-info` directory as defined in PEP 770.  ``FILE`` may be a
-    glob-style pattern.  This option may be specified multiple times.
+    :file:`.dist-info` directory as defined in `PEP 770
+    <https://peps.python.org/pep-0770/>`__.  ``FILE`` may be a glob-style
+    pattern.  This option may be specified multiple times.
 
 .. option:: --wheel-tag TAG
 
@@ -329,7 +330,7 @@ The full set of command line options is:
 
     The generation of Python type hints stub files is enabled.  These files
     contain a description of a module's API that is compliant with `PEP 484
-    <https://www.python.org/dev/peps/pep-0484/>`__.
+    <https://peps.python.org/pep-0484/>`__.
 
 .. option:: --protected-is-public
 
@@ -461,8 +462,8 @@ The syntax of the :program:`sip-sdist` command line is::
 
 .. versionchanged:: 6.9.1
 
-    The name of the sdist file now conforms to PEP 625 (i.e. it is all lower
-    case).
+    The name of the sdist file now conforms to `PEP 625
+    <https://peps.python.org/pep-0625/>`__ (i.e. it is all lower case).
 
 The full set of command line options is:
 
@@ -606,7 +607,7 @@ The full set of command line options is:
 
     The generation of Python type hints stub files is enabled.  These files
     contain a description of a module's API that is compliant with `PEP 484
-    <https://www.python.org/dev/peps/pep-0484/>`__.
+    <https://peps.python.org/pep-0484/>`__.
 
 .. option:: --protected-is-public
 

@@ -14,8 +14,8 @@ free-threading.
 Overview
 --------
 
-- PEP 489 (multi-phase initialisation)
-- PEP 573 (module states)
+- `PEP 489 (multi-phase initialisation) <https://peps.python.org/pep-0489/>`__
+- `PEP 573 (module states) <https://peps.python.org/pep-0573/>`__
 - opaque and mutable vs public and immutable
 - API porting definitions.
 

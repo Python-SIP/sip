@@ -37,13 +37,12 @@ SIP, and the extension modules it produces, have the following features:
   threading
 
 - extension modules can be built to use the `PEP 384
-  <https://www.python.org/dev/peps/pep-0384/>`__ stable ABI so that they do not
-  need to be built for each supported version of Python
+  <https://peps.python.org/pep-0384/>`__ stable ABI so that they do not need to
+  be built for each supported version of Python
 
-- an extendable, `PEP 517
-  <https://www.python.org/dev/peps/pep-0517/>`__-compliant build system that
-  will build and install your extension modules and create sdist and wheel
-  files that you can upload to PyPI
+- an extendable, `PEP 517 <https://peps.python.org/pep-0517/>`__-compliant
+  build system that will build and install your extension modules and create
+  sdist and wheel files that you can upload to PyPI
 
 - SIP itself is extendable using a :ref:`plugin API <ref-plugin-api>` that
   gives access to the SIP internals and allows, for example, new
@@ -115,8 +114,7 @@ SIP, and the extension modules it produces, have the following features:
   class library, including any platform specific or optional features, to be
   described in a single set of specification files 
 
-- support for the automatic generation of `PEP 484
-  <https://www.python.org/dev/peps/pep-0484/>`__ type hint stub files
+- support for the automatic generation of type hint stub files
 
 - the ability to include documentation in the specification files which can be
   extracted and subsequently processed by external tools
@@ -138,8 +136,8 @@ generated extension modules will wrap, and a :file:`pyproject.toml` file that
 describes how the extension modules will be built.  A specification file is
 very like a C/C++ header file with embedded :ref:`directives <ref-directives>`
 and :ref:`annotations <ref-annotations>`.  The format of a
-:file:`pyproject.toml` file is described in
-`PEP 518 <https://www.python.org/dev/peps/pep-0518/>`__.
+:file:`pyproject.toml` file is described in `PEP 518
+<https://peps.python.org/pep-0518/>`__.
 
 A SIP project can either be a *standalone* project or a *package* project.  A
 standalone project implements a single extension module that cannot itself be
@@ -167,8 +165,8 @@ SIP also generates a :mod:`sip` module which performs the following functions:
   configure the behaviour of bindings and to aid debugging.
 
 The :mod:`sip` module does not use the `PEP 384
-<https://www.python.org/dev/peps/pep-0384/>`__ stable ABI and so must be built
-for each supported version of Python.
+<https://peps.python.org/pep-0384/>`__ stable ABI and so must be built for each
+supported version of Python.
 
 The version number of the :mod:`sip` module is the version number of the ABI
 that the module implements. Like SIP itself, this uses `semantic versioning
@@ -179,10 +177,9 @@ module and is instead part of the single extension module.  When used with
 package projects the :mod:`sip` module is a separate extension module installed
 somewhere under the top-level package.
 
-`PEP 517 <https://www.python.org/dev/peps/pep-0517/>`__ describes the concepts
-of a *build frontend* and a *build backend*.  SIP implements a compliant
-backend and provides a number of frontends each performing a specific type of
-build.
+`PEP 517 <https://peps.python.org/pep-0517/>`__ describes the concepts of a
+*build frontend* and a *build backend*.  SIP implements a compliant backend and
+provides a number of frontends each performing a specific type of build.
 
 :program:`sip-build`
     This builds the project but does not install it.  This is useful when

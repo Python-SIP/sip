@@ -28,8 +28,7 @@ entirety below.
 .. literalinclude:: ../examples/standalone/pyproject.toml
 
 The file is in `TOML <https://github.com/toml-lang/toml>`__ format and the
-structure is defined in `PEP 518
-<https://www.python.org/dev/peps/pep-0518/>`__.
+structure is defined in `PEP 518 <https://peps.python.org/pep-0518/>`__.
 
 The ``[build-system]`` section is used by build frontends to determine what
 version of what build backend is to be used.  :program:`pip`, for example, will
@@ -311,8 +310,8 @@ We next look at the :file:`core.sip` file (downloadable from
 
 The :directive:`%Module` directive, as well as specifying the full package name
 of the :mod:`~examples.core` module, specifies that the bindings will use the
-`PEP 384 <https://www.python.org/dev/peps/pep-0384/>`__ stable ABI and
-supports free-threading and multiple interpreters.
+`PEP 384 <https://peps.python.org/pep-0384/>`__ stable ABI and supports
+free-threading and multiple interpreters.
 
 The :directive:`%MinimumABIVersion` directive specifies the ABI version being
 targeted.

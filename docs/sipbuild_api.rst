@@ -584,10 +584,9 @@ build systems.
     .. py:method:: get_metadata_overrides()
 
         Called by the project to get a mapping of `PEP 566
-        <https://www.python.org/dev/peps/pep-0566/>`__ metadata names and
-        values that will override any corresponding values defined in the
-        pyproject.toml file.  A typical use is to determine a project's version
-        dynamically.
+        <https://peps.python.org/pep-0566/>`__ metadata names and values that
+        will override any corresponding values defined in the pyproject.toml
+        file.  A typical use is to determine a project's version dynamically.
 
         :return: the mapping.
 
@@ -610,8 +609,8 @@ build systems.
     .. py:method:: get_requires_dists()
 
         Get the list of any implicit ``requires-dist`` expressions that should
-        be added to any explicit expressions specified in the
-        ``[tool.sip.metadata]`` section of the :file:`pyproject.toml` file.
+        be added to any explicit expressions specified in the ``[project]``
+        section of the :file:`pyproject.toml` file.
 
         :return: the list of ``requires-dist`` expressions.
 

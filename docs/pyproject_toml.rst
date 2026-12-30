@@ -21,8 +21,7 @@ is then called to create the required object.
 --------------------------
 
 The content of this section is defined in `PEP 518
-<https://www.python.org/dev/peps/pep-0518/>`__ and should be similar to the
-following::
+<https://peps.python.org/pep-0518/>`__ and should be similar to the following::
 
     [build-system]
     requires = ["sip >=6, <7"]
@@ -55,7 +54,7 @@ stated otherwise, all values are strings.
 ------------------------------
 
 Unless stated otherwise, the values of all list options may contain environment
-markers as defined in `PEP 508 <https://www.python.org/dev/peps/pep-0508/>`__.
+markers as defined in `PEP 508 <https://peps.python.org/pep-0508/>`__.
 
 The SIP build system does not define any key/values in this section but build
 system extensions may do so.
@@ -66,15 +65,13 @@ system extensions may do so.
 
 .. version-deprecated:: 6.8
 
-    The ``[project]`` section as defined in
-    `PEP 621 <https://www.python.org/dev/peps/pep-0621/>`__ should be used
-    instead.
+    The ``[project]`` section as defined in `PEP 621
+    <https://peps.python.org/pep-0621/>`__ should be used instead.
 
 The key/values in this section are interpreted as meta-data describing the
-project as specified in `PEP 566
-<https://www.python.org/dev/peps/pep-0566/>`__.  SIP will provide default
-values for ``metadata-version``, ``requires-python`` and ``version``.  The only
-value that must be specified is ``name``.
+project as specified in `PEP 566 <https://peps.python.org/pep-0566/>`__.  SIP
+will provide default values for ``metadata-version``, ``requires-python`` and
+``version``.  The only value that must be specified is ``name``.
 
 SIP also implements the additional ``description-file`` key.  The value of this
 is the name of a file (relative to the directory containing
@@ -93,7 +90,7 @@ Note that SIP does not check the validity of the key/values in this section.
 The key/values in this section apply to the project as a whole.  Unless stated
 otherwise, all values are strings.  Unless stated otherwise, the values of all
 list options may contain environment markers as defined in `PEP 508
-<https://www.python.org/dev/peps/pep-0508/>`__.
+<https://peps.python.org/pep-0508/>`__.
 
 .. _ref-pyproject-abi-version:
 
@@ -148,8 +145,9 @@ list options may contain environment markers as defined in `PEP 508
     installed and the value is ignored for standalone projects.  If it is set
     and at least one set of bindings specify that a Python type hints stub file
     be generated (by setting the ``pep484-pyi`` option) then the stub file for
-    the ``sip`` module and a PEP 561-compatible ``py.typed`` marker file is
-    also installed.
+    the ``sip`` module and a `PEP 561
+    <https://peps.python.org/pep-0561/>`__-compatible ``py.typed`` marker file
+    is also installed.
 
 **distinfo**
     The boolean value specifies if a :file:`.dist-info` directory is to be
@@ -227,8 +225,9 @@ list options may contain environment markers as defined in `PEP 508
 
 **sbom-files**
     The value is a list of files that are copied to the :file:`sboms`
-    subdirectory of the :file:`.dist-info` directory as defined in PEP 770.  A
-    file may be a glob-style pattern.
+    subdirectory of the :file:`.dist-info` directory as defined in `PEP 770
+    <https://peps.python.org/pep-0770/>`__.  A file may be a glob-style
+    pattern.
 
 **sdist-excludes**
     The value is a list of files and directories, expressed as *glob* patterns
@@ -288,7 +287,7 @@ will assume that it defines the bindings of a standalone project.
 
 Unless stated otherwise, all values are strings.  Unless stated otherwise, the
 values of all list options may contain environment markers as defined in `PEP
-508 <https://www.python.org/dev/peps/pep-0508/>`__.
+508 <https://peps.python.org/pep-0508/>`__.
 
 **builder-settings**
     The value is a list of values that are passed to the builder.  It is up to
@@ -363,9 +362,8 @@ values of all list options may contain environment markers as defined in `PEP
 **pep484-pyi**
     The boolean value specifies if a Python type hints stub file is generated.
     This file contains a description of the module's API that is compliant with
-    `PEP 484 <https://www.python.org/dev/peps/pep-0484/>`__.  By default the
-    stub file is not generated.  There is also a corresponding command line
-    option.
+    `PEP 484 <https://peps.python.org/pep-0484/>`__.  By default the stub file
+    is not generated.  There is also a corresponding command line option.
 
 **protected-is-public**
     The boolean value specifies if SIP redefines the ``protected`` keyword as

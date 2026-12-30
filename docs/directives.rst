@@ -837,9 +837,8 @@ Python modules should not explicitly call functions in another Python module.
     %End
 
 This directive is used to specify handwritten code, typically the declarations
-of types, that is placed in the PEP 484 type hint stub file for any module that
-imports it.  Note that it is not included in the stub file for the module
-itself.
+of types, that is placed in the type hint stub file for any module that imports
+it.  Note that it is not included in the stub file for the module itself.
 
 .. seealso:: :directive:`%TypeHintCode`
 
@@ -1843,7 +1842,7 @@ instead.  It also affects the name of the variable created when the
 
 ``use_limited_api`` specifies that the generated code will only use the
 limited Python API defined in `PEP 384
-<https://www.python.org/dev/peps/pep-0384/>`__.  It also ensures that the C
+<https://peps.python.org/pep-0384/>`__.  It also ensures that the C
 preprocessor symbol ``Py_LIMITED_API`` is defined before the :file:`Python.h`
 header file is included.  Python extensions built in this way are independent
 of the version of Python being used.  The version of the limited API to use
@@ -2408,7 +2407,7 @@ For example::
 
 This directive is used, in the context of a module or an individual class, to
 specify handwritten code, typically the import of additional modules, that is
-placed in the PEP 484 type hint stub file for the module or class.
+placed in the type hint stub file for the module or class.
 
 .. seealso:: :directive:`%ExportedTypeHintCode`
 

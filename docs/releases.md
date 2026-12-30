@@ -23,8 +23,9 @@ The current ABI versions are now v12.20.2 and v13.13.2 and v14.0.0.
 
 ### `.pyi` stub files
 
-- The support for PEP 673 (Self Type) has been revised so that `Self` is only
-  used for the results of inplace slots.
+- The support for
+  [PEP 673 (Self Type)](https://peps.python.org/pep-0673/) has been
+  revised so that `Self` is only used for the results of inplace slots.
 - Enum members are now defined as simple `member = ...`.
 
 ### Bug fixes
@@ -53,8 +54,9 @@ The current ABI versions are now v12.20.1 and v13.13.1 and v14.0.0.
 
 - The generation of `.pyi` stub files has been improved so that they pass the
   scrutiny of `flake8-pyi`.
-- Support has been added for PEP 526 (Syntax for Variable Annotations) and
-  PEP 673 (Self Type).
+- Support has been added for
+  [PEP 526 (Syntax for Variable Annotations)](https://peps.python.org/pep-0526/)
+  and [PEP 673 (Self Type)](https://peps.python.org/pep-0673/).
 
 ### Bug fixes
 
@@ -202,8 +204,9 @@ project complete control over the version of the Python ABI to be targeted.
 
 ### Support for PEP 803
 
-Support was added for the stable ABI in free-thread builds (PEP 803).  The
-`Py_TARGET_ABI3T` C preprocessor macro is defined and the `abi3.abi3t`
+Support was added for
+[PEP 803 (Stable ABI for Free-Thread Builds)](https://peps.python.org/pep-0803/).
+The `Py_TARGET_ABI3T` C preprocessor macro is defined and the `abi3.abi3t`
 composite wheel tag is used when appropriate.
 
 ### Improved pickle support
@@ -248,7 +251,8 @@ Resolves [#110](https://github.com/Python-SIP/sip/issues/110)
   Resolves [#109](https://github.com/Python-SIP/sip/issues/109)
 - Ensure than the `--help` and `--version` command line options always
   work.  Resolves [#107](https://github.com/Python-SIP/sip/issues/107)
-- A regression in v6.15.0 in the PEP 604 support for using the `|` operator
+- A regression in v6.15.0 in the [PEP 604]((https://peps.python.org/pep-0604/)
+  support for using the `|` operator
   instead of `Optional` in pointers to ordinary types was fixed.  Resolves
   [#108](https://github.com/Python-SIP/sip/issues/108)
 - The type hints generated for output arguments is now correct.
@@ -351,8 +355,9 @@ Failing to use it now results in a deprecation warning.
 
 ### Removal of support for Python v3.9
 
-Python v3.9 is no longer supported.  As a consequence PEP 604 is now supported
-and type hints no longer use `Optional` and `Union`.
+Python v3.9 is no longer supported.  As a consequence
+[PEP 604](https://peps.python.org/pep-0604/) is now supported and type hints no
+longer use `Optional` and `Union`.
 
 The current ABI versions are now v12.18.0 and v13.11.0.
 
@@ -459,7 +464,8 @@ that is included at the start of the declaration of a derived class.
 
 The `tools.sip.project.sbom-files` key in `pyproject.toml` is used to
 specify a list of files (and glob-style patterns) that will be copied to
-the `.dist-info/sboms` directory as described in PEP 770.
+the `.dist-info/sboms` directory as described in
+[PEP 770](https://peps.python.org/pep-0770/).
 
 Resolves [#83](https://github.com/Python-SIP/sip/issues/83)
 
@@ -515,8 +521,9 @@ Resolves [#75](https://github.com/Python-SIP/sip/issues/75)
 
 ### Bug fixes
 
-- The PEP 517 `build_wheel()` hook has been fixed after it regressed in
-  v6.11.0.  Resolves [#73](https://github.com/Python-SIP/sip/issues/73)
+- The [PEP 517](https://peps.python.org/pep-0517/) `build_wheel()` hook has
+  been fixed after it regressed in v6.11.0.  Resolves
+  [#73](https://github.com/Python-SIP/sip/issues/73)
 - The handling of calls where `self` is passed as an argument in ABI v13 was
   fixed.  Resolves [#74](https://github.com/Python-SIP/sip/issues/74)
 
@@ -568,7 +575,7 @@ building is repeatable.
 
 Pull request [#70](https://github.com/Python-SIP/sip/pull/70)
 
-### Bindings support for PEP 639
+### Bindings support for [PEP 639](https://peps.python.org/pep-0639/)
 
 - The `project` section of `pyproject.toml` files may now use `license` to
   specify a valid SPDX license expression.  `license-files`, if specified, is a
@@ -590,9 +597,10 @@ from the sdists created by `sip-module`) now conform to current PyPA standards.
 
 Resolves [#68](https://github.com/Python-SIP/sip/issues/68)
 
-### `pyproject.toml` now conforms to PEP 639
+### `pyproject.toml` now conforms to [PEP 639]((https://peps.python.org/pep-0639/)
 
-The licensing information in SIP's `pyproject.toml` now conforms to PEP 639.
+The licensing information in SIP's `pyproject.toml` now conforms to
+[PEP 639](https://peps.python.org/pep-0639/).
 This means that the minimum `setuptools` version is v77.
 
 ### Bug fixes
@@ -690,9 +698,9 @@ Resolves [#59](https://github.com/Python-SIP/sip/issues/59)
 
 ### `sip-sdist` creates PEP 625 compatible file names
 
-The sdists created by `sip-sdist` are now compatible with PEP 625 in that
-they have lower case names.  This ensures that they will still be able to
-be uploaded to PyPI.
+The sdists created by `sip-sdist` are now compatible with
+[PEP 625](https://peps.python.org/pep-0625/) in that they have lower case
+names.  This ensures that they will still be able to be uploaded to PyPI.
 
 Resolves [#23](https://github.com/Python-SIP/sip/issues/23)
 
@@ -700,7 +708,7 @@ Resolves [#23](https://github.com/Python-SIP/sip/issues/23)
 
 The minimum version of `setuptools` used by SIP and by the generated `sip`
 module sdists has been set to v69.5.  This is the oldest version that
-supports PEP 625.
+supports [PEP 625](https://peps.python.org/pep-0625/).
 
 Resolves [#55](https://github.com/Python-SIP/sip/issues/55)
 
@@ -717,7 +725,7 @@ Resolves [#56](https://github.com/Python-SIP/sip/issues/56)
 ### Removal of support for Python v3.8
 
 - Generated bindings now require Python v3.9 or later.
-- Type hints now conform to PEP 585.
+- Type hints now conform to [PEP 585](https://peps.python.org/pep-0585/).
 - The latest `sip` module ABI versions are v12.16 and v13.9.
 
 Resolves [#37](https://github.com/Python-SIP/sip/issues/37)
