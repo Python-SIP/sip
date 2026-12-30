@@ -176,7 +176,7 @@ Tag: {}
 
                 if norm_fn.startswith(real_distinfo_path):
                     fn_name = fn[len(real_distinfo_path) + 1:].replace('\\', '/')
-                elif norm_fn.startswith(prefix_dir + sys.prefix):
+                elif norm_fn.startswith(os.path.normcase(prefix_dir + sys.prefix)):
                     fn_name = os.path.relpath(
                             fn, real_distinfo_path).replace('\\', '/')
                 else:
