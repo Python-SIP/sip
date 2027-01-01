@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
-# Copyright (c) 2025 Phil Thompson <phil@riverbankcomputing.com>
+# Copyright (c) 2026 Phil Thompson <phil@riverbankcomputing.com>
 
 
 import base64
@@ -142,8 +142,8 @@ Tag: {}
 
     # Create the METADATA file.
     metadata_fn = os.path.join(distinfo_dir, 'METADATA')
-    write_metadata(metadata, requires_dists, metadata_fn, project_root,
-            prefix_dir=prefix_dir)
+    write_metadata(metadata, metadata_fn, project_root,
+            dynamic_requires_dists=requires_dists, prefix_dir=prefix_dir)
     installed.append(metadata_fn)
 
     # Create the RECORD file.
@@ -195,16 +195,16 @@ Tag: {}
         record_f.write('{}/RECORD,,\n'.format(distinfo_base))
 
 
-def write_metadata(metadata, requires_dists, metadata_fn, project_root,
-        prefix_dir=''):
+def write_metadata(metadata, metadata_fn, project_root,
+        dynamic_requires_dists=None, prefix_dir=''):
     """ Write the meta-data, with additional requirements to a file. """
 
-    if requires_dists:
+    if dynamic_requires_dists:
         rd = metadata.get('requires-dist', [])
         if isinstance(rd, str):
             rd = [rd]
 
-        metadata['requires-dist'] = requires_dists + rd
+        metadata['requires-dist'] = dynamic_requires_dists + rd
 
     with open(prefix_dir + metadata_fn, 'w') as metadata_f:
         description = None
@@ -216,7 +216,8 @@ def write_metadata(metadata, requires_dists, metadata_fn, project_root,
         for name, value in metadata.items():
             if name == 'description-file':
                 description = value
-            else:
+            elif name != 'dynamic' or dynamic_requires_dists is None:
+                # 'dynamic' is only written to sdists.
                 _write_metadata_item(name, value, metadata_f)
 
         if description is not None:

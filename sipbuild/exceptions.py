@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
-# Copyright (c) 2024 Phil Thompson <phil@riverbankcomputing.com>
+# Copyright (c) 2026 Phil Thompson <phil@riverbankcomputing.com>
 
 
 import os
@@ -76,7 +76,8 @@ def handle_exception(e):
     raise e
 
 
-def deprecated(thing, *, filename=None, line_nr=None, instead=None):
+def deprecated(thing, *, filename=None, line_nr=None, action=None,
+        instead=None):
     """ Tell the user about a deprecation. """
 
     next_major_version = (SIP_VERSION >> 16) + 1
@@ -89,7 +90,10 @@ def deprecated(thing, *, filename=None, line_nr=None, instead=None):
     else:
         prefix = ''
 
-    message = f"{prefix}{thing} is deprecated and will be removed in SIP v{next_major_version}.0.0"
+    if action is None:
+        action = "removed"
+
+    message = f"{prefix}{thing} is deprecated and will be {action} in SIP v{next_major_version}.0.0"
 
     if instead is not None:
         message += f", use {instead} instead"

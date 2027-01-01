@@ -1,12 +1,13 @@
-# Specify sip v6 as the build system for the package.
+# Specify SIP v6 as the build system for the package.
 [build-system]
 requires = ["sip >=6, <7"]
 build-backend = "sipbuild.api"
 
-# Specify the PEP 621 metadata for the project.
+# Specify the metadata for the project.
 [project]
 name = "examples-extras"
 dependencies = ["examples-core"]
+dynamic = ["dependencies"]
 
 # Specify each set of bindings.
 [tool.sip.bindings.extras]

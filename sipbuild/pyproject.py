@@ -107,7 +107,8 @@ class PyProject:
         else:
             # The main validation we do is to check that the keys are defined
             # by PEP 621.
-            core_metadata = {'metadata-version': '2.4'}
+            core_metadata = {'metadata-version': '2.6'}
+            dynamic_deps = False
 
             for md_name, md_value in metadata.items():
                 md_name = md_name.lower()
@@ -135,6 +136,8 @@ class PyProject:
                     # We ignore these for the moment and stick with using
                     # [tool.sip.project].
                     pass
+                elif md_name == 'dynamic':
+                    dynamic_deps = self._handle_dynamic(md_value)
                 else:
                     core_name = self._PEP621_CORE_MAP.get(md_name)
                     if core_name is None:
@@ -157,7 +160,17 @@ class PyProject:
                         filename='pyproject.toml',
                         line_nr=self._get_line_nr('license ='))
 
-                core_metadata['metadata-version'] = '2.2'
+            # It may be that the project will never have any dynamic
+            # dependencies (ie. it's a standalone project and
+            # Project.get_requires_dists() doesn't return anything) however
+            # most will so we expect 'dependencies' to be dynamic.  In future
+            # we will require it (so that the core metadata conforms to
+            # standards).
+            if not dynamic_deps:
+                deprecated("not specifying 'dependencies' as dynamic",
+                        action="required", filename='pyproject.toml')
+
+            core_metadata['dynamic'] = 'Requires-Dist'
 
             # Check that the name has been specified.
             if 'name' not in core_metadata:
@@ -288,6 +301,34 @@ class PyProject:
                     "an array of strings", section_name='project')
 
         cls._update_requires_dist(value, core_metadata)
+
+    @staticmethod
+    def _handle_dynamic(value):
+        """ Handle the 'dynamic' key.  Return True if 'dependencies' is
+        dynamic.
+        """
+
+        if not isinstance(value, list):
+            raise PyProjectTypeOptionException('dynamic',
+                    "an array of strings", section_name='project')
+
+        dynamic_deps = False
+
+        for key in value:
+            # The standards say 'name' cannot be dynamic.
+            if key == 'name':
+                raise PyProjectOptionException('dynamic',
+                        "'name' cannot be dynamic", section_name='project')
+
+            # At the moment we only support dynamic dependencies.
+            if key == 'dependencies':
+                dynamic_deps = True
+            else:
+                raise PyProjectOptionException('dynamic',
+                        f"dynamic '{key}' values are not yet supported",
+                        section_name='project')
+
+        return dynamic_deps
 
     @staticmethod
     def _handle_keywords(value, core_metadata):

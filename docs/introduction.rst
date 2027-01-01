@@ -147,7 +147,7 @@ module).  Such extension modules may be defined in the same project or a
 completely different package project (possibly with a different maintainer).
 Often the extension modules of all related package projects will be installed
 as part of a single top-level Python package.  For example, the whole of PyQt6
-is current implemented as 7 separate package projects each containing between 1
+is current implemented as 9 separate package projects each containing between 1
 and 36 individual extension modules all installed as part of the :mod:`PyQt6`
 top-level package.  However there are also 3rd-party packages that extend PyQt6
 but are not installed in the :mod:`PyQt6` top-level package.

@@ -34,9 +34,10 @@ The ``[build-system]`` section is used by build frontends to determine what
 version of what build backend is to be used.  :program:`pip`, for example, will
 download, install and invoke an appropriate version automatically.
 
-The ``[project]`` section specified the name of the project (as it would appear
-on PyPI).  This is the minimum information needed to build a standalone
-project.
+The ``[project]`` section specifies the ``name`` of the project (as it would
+appear on PyPI).  SIP may want to add its own dependencies to the project hence
+the need for the ``dynamic`` entry.  Together this is the minimum information
+needed to build a standalone project.
 
 Next is the module's :file:`.sip` specification file (downloadable from
 :download:`here <../examples/standalone/fib.sip>`) which we also show in its

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
-# Copyright (c) 2025 Phil Thompson <phil@riverbankcomputing.com>
+# Copyright (c) 2026 Phil Thompson <phil@riverbankcomputing.com>
 
 
 from abc import abstractmethod
@@ -90,10 +90,9 @@ class Builder(AbstractBuilder):
             minor_version = get_latest_version(major_version)
             project.abi_version = (major_version, minor_version)
 
-        # Create the PKG-INFO file.  This is assumed to be identical to the
-        # .dist-info/METADATA file.
-        write_metadata(project.metadata, project.get_requires_dists(),
-                os.path.join(sdist_root, 'PKG-INFO'), project.root_dir)
+        # Create the PKG-INFO file.
+        write_metadata(project.metadata, os.path.join(sdist_root, 'PKG-INFO'),
+                project.root_dir)
 
         # Create the tarball.
         sdist_file = sdist_name + '.tar.gz'

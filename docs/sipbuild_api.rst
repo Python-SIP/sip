@@ -612,6 +612,10 @@ build systems.
         be added to any explicit expressions specified in the ``[project]``
         section of the :file:`pyproject.toml` file.
 
+        The default implementation will return a list containing the :mod:`sip`
+        module corresponding to the minimum ABI version.  It should be called
+        by any project-specific reimplementation.
+
         :return: the list of ``requires-dist`` expressions.
 
     .. py:method:: get_sip_distinfo_command_line(sip_distinfo, inventory, generator=None, wheel_tag=None, generator_version=None)
